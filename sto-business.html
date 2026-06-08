@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>МастерАвто — Бизнес-сервис в Барановичах</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1565C0; --blueLight: #1976D2; --blueDark: #0D47A1;
+    --navy: #0A1929; --navyCard: #0D2137; --navyDark: #071525;
+    --gray: #7B8BA3; --grayLight: #A0AEC0;
+    --white: #EFF4FB; --accent: #00E5FF; --green: #00C853; --orange: #FF6D00;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Space Grotesk', 'Segoe UI', sans-serif; background: var(--navy); color: var(--white); overflow-x: hidden; }
+
+  /* HEADER */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,25,41,0.7);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid transparent;
+    transition: background 0.4s, border-color 0.4s;
+    padding: 0 24px;
+  }
+  header.scrolled { background: rgba(10,25,41,0.98); border-bottom-color: rgba(0,229,255,0.2); }
+  .header-inner { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .logo { display: flex; align-items: center; gap: 12px; cursor: pointer; text-decoration: none; transition: transform 0.2s; }
+  .logo:hover { transform: scale(1.02); }
+  .logo-icon {
+    width: 46px; height: 46px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--blue), rgba(0,229,255,0.33));
+    border: 1.5px solid rgba(0,229,255,0.33);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(21,101,192,0.33); font-size: 20px;
+  }
+  .logo-name { color: var(--white); font-weight: 800; font-size: 19px; letter-spacing: -0.5px; }
+  .logo-sub { color: var(--accent); font-size: 11px; letter-spacing: 2px; font-weight: 600; }
+  nav { display: flex; gap: 36px; }
+  nav a { color: var(--grayLight); text-decoration: none; font-size: 14px; font-weight: 500; letter-spacing: 0.3px; transition: color 0.2s; }
+  nav a:hover { color: var(--accent); }
+  .header-right { display: flex; gap: 14px; align-items: center; }
+  .phone-link { color: var(--white); text-decoration: none; font-weight: 700; font-size: 17px; display: flex; align-items: center; gap: 8px; transition: color 0.2s; }
+  .phone-link:hover { color: var(--accent); }
+  .btn {
+    background: linear-gradient(135deg, var(--blue), var(--blueLight));
+    color: #fff; border: none; border-radius: 10px; padding: 11px 24px;
+    font-weight: 700; font-size: 14px; cursor: pointer; font-family: inherit;
+    box-shadow: 0 4px 16px rgba(21,101,192,0.33);
+    transition: transform 0.15s, box-shadow 0.2s;
+  }
+  .btn:hover { transform: scale(1.04); box-shadow: 0 8px 32px rgba(0,229,255,0.27); }
+  .btn:active { transform: scale(0.97); }
+  .btn-lg { padding: 16px 36px; font-size: 16px; font-weight: 800; border-radius: 12px; box-shadow: 0 6px 24px rgba(21,101,192,0.33); }
+  .btn-outline { background: transparent; color: var(--white); border: 1.5px solid rgba(160,174,192,0.2); transition: border-color 0.2s, color 0.2s, transform 0.15s; }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: scale(1.02); box-shadow: none; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh; display: flex; align-items: center;
+    background: linear-gradient(150deg, var(--navy) 0%, #050E1A 60%, #030912 100%);
+    position: relative; overflow: hidden; padding: 100px 24px 60px;
+  }
+  .hero-ring {
+    position: absolute; top: 50%; right: 5%;
+    border-radius: 50%; pointer-events: none;
+    border: 1px solid rgba(0,229,255,0.1);
+    transform: translateY(-50%);
+  }
+  .hero-ring.r1 { width: 400px; height: 400px; animation: rotateCW 40s linear infinite; }
+  .hero-ring.r2 { width: 300px; height: 300px; animation: rotateCCW 50s linear infinite; border-color: rgba(0,229,255,0.05); }
+  .hero-ring.r3 { width: 200px; height: 200px; animation: rotateCW 30s linear infinite; border-color: rgba(0,229,255,0.03); }
+  .hero-scanlines {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: repeating-linear-gradient(0deg, rgba(0,229,255,0.016) 0px, rgba(0,229,255,0.016) 1px, transparent 1px, transparent 40px);
+  }
+  .hero-inner { max-width: 1240px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,229,255,0.08); border: 1px solid rgba(0,229,255,0.27);
+    border-radius: 40px; padding: 6px 16px; margin-bottom: 24px;
+    animation: fadeUp 0.5s ease both;
+  }
+  .hero-badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .hero-badge span { color: var(--accent); font-size: 13px; font-weight: 600; }
+  h1 {
+    font-size: clamp(32px, 5vw, 60px); font-weight: 900; color: var(--white);
+    line-height: 1.08; letter-spacing: -2px; margin-bottom: 24px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  h1 .grad {
+    background: linear-gradient(90deg, var(--accent), var(--blue));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .hero-desc { font-size: 17px; color: var(--gray); line-height: 1.75; margin-bottom: 36px; max-width: 480px; animation: fadeUp 0.6s 0.3s ease both; }
+  .hero-btns { display: flex; gap: 14px; margin-bottom: 48px; flex-wrap: wrap; animation: fadeUp 0.6s 0.4s ease both; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 12px; animation: fadeUp 0.6s 0.5s ease both; }
+  .badge-pill {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--navyCard); border: 1px solid rgba(21,101,192,0.27);
+    border-radius: 8px; padding: 8px 14px; font-size: 13px; color: var(--grayLight);
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .badge-pill:hover { transform: scale(1.05); border-color: rgba(0,229,255,0.4); }
+  .badge-pill span { font-size: 14px; }
+
+  /* STATUS PANEL */
+  .status-panel {
+    background: linear-gradient(135deg, var(--navyCard), var(--navyDark));
+    border: 1px solid rgba(0,229,255,0.13); border-radius: 24px; padding: 32px;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .status-label { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 2px; margin-bottom: 20px; text-transform: uppercase; }
+  .status-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid rgba(239,244,251,0.031); }
+  .status-row:last-of-type { border-bottom: none; }
+  .status-key { color: var(--gray); font-size: 14px; }
+  .status-val { font-weight: 700; font-size: 14px; }
+  .status-btn {
+    width: 100%; margin-top: 24px; padding: 14px;
+    background: linear-gradient(90deg, var(--blue), rgba(0,229,255,0.53));
+    border: none; color: #fff; font-weight: 800; font-size: 15px;
+    cursor: pointer; font-family: inherit; border-radius: 12px;
+    box-shadow: 0 6px 24px rgba(21,101,192,0.27);
+    transition: transform 0.15s, opacity 0.2s;
+  }
+  .status-btn:hover { transform: scale(1.03); }
+  .status-btn:active { transform: scale(0.97); }
+
+  /* SERVICES */
+  #services { background: var(--navyDark); padding: 100px 24px; }
+  .section-inner { max-width: 1240px; margin: 0 auto; }
+  .section-head { text-align: center; margin-bottom: 60px; }
+  .section-label { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 3px; margin-bottom: 12px; text-transform: uppercase; }
+  h2 { font-size: clamp(28px, 4vw, 46px); font-weight: 900; letter-spacing: -1px; color: var(--white); }
+  .services-layout { display: grid; grid-template-columns: 240px 1fr; gap: 32px; }
+  .service-tabs { display: flex; flex-direction: column; gap: 10px; }
+  .tab-btn {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 20px; border-radius: 14px; border: none;
+    cursor: pointer; font-family: inherit; text-align: left;
+    background: var(--navyCard); color: var(--grayLight); font-size: 15px; font-weight: 700;
+    transition: background 0.3s, color 0.3s, transform 0.15s, box-shadow 0.3s;
+  }
+  .tab-btn:hover { transform: translateX(4px); }
+  .tab-btn.active { background: linear-gradient(135deg, var(--blue), var(--blueLight)); color: #fff; box-shadow: 0 8px 32px rgba(21,101,192,0.33); }
+  .tab-icon { width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 18px; background: rgba(21,101,192,0.13); transition: background 0.3s; }
+  .tab-btn.active .tab-icon { background: rgba(255,255,255,0.2); }
+  .service-panel {
+    background: var(--navyCard); border-radius: 20px; border: 1px solid rgba(21,101,192,0.2); overflow: hidden;
+  }
+  .panel-header { padding: 24px 28px; border-bottom: 1px solid rgba(239,244,251,0.031); }
+  .panel-title { color: var(--white); font-weight: 800; font-size: 20px; }
+  .service-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 28px; border-bottom: 1px solid rgba(239,244,251,0.02);
+    transition: background 0.2s;
+  }
+  .service-item:hover { background: rgba(21,101,192,0.08); }
+  .service-item-name { display: flex; align-items: center; gap: 12px; color: var(--grayLight); font-size: 15px; }
+  .service-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .service-price { color: var(--accent); font-weight: 700; font-size: 15px; white-space: nowrap; }
+  .panel-footer { padding: 24px; }
+
+  /* BOOKING */
+  #booking { background: var(--navy); padding: 100px 24px; }
+  .booking-layout { display: grid; grid-template-columns: 1fr 340px; gap: 32px; }
+  .calendar { background: var(--navyCard); border-radius: 20px; border: 1px solid rgba(21,101,192,0.2); overflow: hidden; }
+  .cal-days { display: grid; grid-template-columns: repeat(6, 1fr); border-bottom: 1px solid rgba(239,244,251,0.031); }
+  .cal-day {
+    padding: 16px 8px; border: none; cursor: pointer; background: transparent;
+    font-family: inherit; font-size: 13px; font-weight: 600; text-align: center; color: var(--grayLight);
+    border-bottom: 2px solid transparent; transition: all 0.2s; line-height: 1.4;
+  }
+  .cal-day:hover { color: var(--accent); }
+  .cal-day.selected { background: linear-gradient(180deg, rgba(21,101,192,0.27), transparent); border-bottom-color: var(--accent); color: var(--accent); }
+  .time-grid { padding: 24px; }
+  .time-label { color: var(--gray); font-size: 13px; margin-bottom: 16px; }
+  .times { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .time-btn {
+    padding: 10px 0; border-radius: 10px; border: none;
+    font-family: inherit; font-weight: 600; font-size: 14px; cursor: pointer;
+    background: rgba(21,101,192,0.13); color: var(--grayLight);
+    transition: all 0.2s;
+  }
+  .time-btn:hover:not(.busy) { background: rgba(21,101,192,0.27); }
+  .time-btn.busy { background: #1A1E27; color: rgba(123,139,163,0.33); cursor: not-allowed; text-decoration: line-through; }
+  .time-btn.selected { background: linear-gradient(135deg, var(--blue), rgba(0,229,255,0.53)); color: #fff; box-shadow: 0 4px 16px rgba(21,101,192,0.33); }
+  .cal-legend { padding: 0 24px 24px; display: flex; gap: 24px; }
+  .legend-item { display: flex; align-items: center; gap: 8px; color: var(--gray); font-size: 13px; }
+  .legend-dot { width: 14px; height: 14px; border-radius: 4px; }
+  .booking-form { background: var(--navyCard); border-radius: 20px; padding: 28px; border: 1px solid rgba(21,101,192,0.2); }
+  .form-title { color: var(--white); font-weight: 800; font-size: 18px; margin-bottom: 6px; }
+  .selected-slot { background: rgba(0,229,255,0.08); border: 1px solid rgba(0,229,255,0.27); border-radius: 10px; padding: 10px 14px; margin-bottom: 20px; color: var(--accent); font-size: 14px; font-weight: 600; display: none; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { color: var(--gray); font-size: 13px; display: block; margin-bottom: 6px; }
+  .form-group input {
+    width: 100%; padding: 12px 14px; border-radius: 10px;
+    background: var(--navyDark); border: 1px solid rgba(239,244,251,0.063);
+    color: var(--white); font-size: 14px; outline: none; font-family: inherit;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus { border-color: rgba(0,229,255,0.4); }
+  .booking-submit {
+    width: 100%; padding: 14px; border-radius: 12px; border: none;
+    background: linear-gradient(135deg, var(--blue), var(--blueLight));
+    color: #fff; font-weight: 800; font-size: 15px; cursor: pointer;
+    font-family: inherit; margin-top: 8px;
+    box-shadow: 0 6px 24px rgba(21,101,192,0.27); transition: transform 0.15s, box-shadow 0.2s;
+  }
+  .booking-submit:hover { transform: scale(1.03); box-shadow: 0 8px 32px rgba(21,101,192,0.33); }
+  .booking-success { text-align: center; padding: 14px 0; color: var(--green); font-weight: 700; font-size: 16px; display: none; animation: scaleIn 0.4s ease; }
+
+  /* REVIEWS */
+  #reviews { background: var(--navyDark); padding: 80px 0; overflow: hidden; }
+  .reviews-head { text-align: center; margin-bottom: 48px; padding: 0 24px; }
+  .reviews-track { display: flex; width: max-content; animation: marquee 30s linear infinite; }
+  .review-card {
+    flex-shrink: 0; width: 300px; background: var(--navyCard);
+    border: 1px solid rgba(21,101,192,0.13); border-radius: 16px; padding: 24px; margin-right: 20px;
+  }
+  .stars { display: flex; gap: 4px; margin-bottom: 12px; color: var(--accent); font-size: 14px; }
+  .review-text { color: var(--grayLight); font-size: 14px; line-height: 1.65; margin-bottom: 16px; }
+  .review-author { color: var(--accent); font-weight: 700; font-size: 14px; }
+
+  /* MAP */
+  #map-block { background: var(--navy); padding: 80px 24px; }
+  .map-inner { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .map-label-text { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 3px; margin-bottom: 12px; text-transform: uppercase; }
+  .map-h2 { color: var(--white); font-size: 36px; font-weight: 900; margin-bottom: 28px; }
+  .contact-row { display: flex; gap: 14px; margin-bottom: 14px; align-items: flex-start; }
+  .contact-ico { font-size: 18px; }
+  .contact-val { color: var(--grayLight); font-size: 15px; line-height: 1.5; }
+  .map-visual {
+    height: 320px; border-radius: 20px; overflow: hidden;
+    border: 1px solid rgba(21,101,192,0.2); background: var(--navyCard); position: relative;
+  }
+  .map-grid2 {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(0,229,255,0.016) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,255,0.016) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .map-pin-wrap { position: absolute; top: 42%; left: 55%; transform: translate(-50%, -50%); animation: markerBounce 2.5s ease-in-out infinite; }
+  .map-pin-diamond {
+    width: 48px; height: 48px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+    background: linear-gradient(135deg, var(--blue), var(--accent));
+    box-shadow: 0 8px 28px rgba(21,101,192,0.53);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .map-pin-diamond span { transform: rotate(45deg); font-size: 20px; }
+  .map-pulse2 {
+    position: absolute; top: 42%; left: 55%; transform: translate(-50%, -50%);
+    width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--accent));
+    animation: pulse 2.5s ease-out infinite;
+  }
+  .map-caption {
+    position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+    background: var(--navyDark); border-radius: 8px; padding: 8px 18px;
+    color: var(--accent); font-size: 13px; font-weight: 700; white-space: nowrap;
+    border: 1px solid rgba(0,229,255,0.2);
+  }
+
+  /* FOOTER */
+  footer { background: #03080F; padding: 60px 24px 32px; border-top: 1px solid rgba(21,101,192,0.13); }
+  .footer-inner { max-width: 1240px; margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+  .footer-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .footer-brand-icon { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, var(--blue), rgba(0,229,255,0.53)); display: flex; align-items: center; justify-content: center; font-size: 17px; }
+  .footer-brand-name { color: var(--white); font-weight: 800; font-size: 18px; }
+  .footer-desc { color: var(--gray); font-size: 13px; line-height: 1.7; max-width: 260px; }
+  .footer-col h4 { color: var(--white); font-weight: 700; margin-bottom: 16px; font-size: 15px; }
+  .footer-col div { color: var(--gray); font-size: 13px; margin-bottom: 8px; }
+  .footer-bottom { border-top: 1px solid rgba(239,244,251,0.031); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .footer-copy { color: var(--gray); font-size: 13px; }
+  .footer-dev { opacity: 0.4; font-size: 12px; color: var(--grayLight); letter-spacing: 0.3px; cursor: default; user-select: none; transition: opacity 0.3s, text-shadow 0.3s; }
+  .footer-dev:hover { opacity: 1; text-shadow: 0 0 20px var(--accent); }
+
+  /* MODAL */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 24px; backdrop-filter: blur(10px); opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal-box { background: var(--navyCard); border-radius: 24px; padding: 40px; width: 100%; max-width: 460px; border: 1px solid rgba(21,101,192,0.27); transform: scale(0.8) translateY(40px); transition: transform 0.3s ease; }
+  .modal-overlay.open .modal-box { transform: scale(1) translateY(0); }
+  .modal-head { display: flex; justify-content: space-between; margin-bottom: 24px; align-items: center; }
+  .modal-title { color: var(--white); font-size: 22px; font-weight: 800; }
+  .modal-close { background: none; border: none; cursor: pointer; color: var(--gray); font-size: 22px; padding: 4px; transition: transform 0.2s; }
+  .modal-close:hover { transform: rotate(90deg); }
+  .modal-desc { color: var(--gray); font-size: 14px; margin-bottom: 20px; }
+  .modal-phone { display: block; text-align: center; padding: 14px; background: linear-gradient(135deg, var(--blue), var(--blueLight)); color: #fff; border-radius: 12px; font-weight: 800; font-size: 18px; text-decoration: none; transition: opacity 0.2s; }
+  .modal-phone:hover { opacity: 0.9; }
+
+  /* FAB */
+  .fab { position: fixed; bottom: 32px; right: 32px; z-index: 200; width: 62px; height: 62px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), rgba(0,229,255,0.53)); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 32px rgba(21,101,192,0.47); text-decoration: none; font-size: 26px; transform: scale(0); animation: fabPop 0.5s 1.5s cubic-bezier(0.34,1.56,0.64,1) forwards; transition: transform 0.2s; }
+  .fab:hover { transform: scale(1.12); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes rotateCW { to { transform: translateY(-50%) rotate(360deg); } }
+  @keyframes rotateCCW { to { transform: translateY(-50%) rotate(-360deg); } }
+  @keyframes markerBounce { 0%,100% { transform: translate(-50%,-50%); } 50% { transform: translate(-50%, calc(-50% - 8px)); } }
+  @keyframes pulse { 0% { transform: translate(-50%,-50%) scale(1); opacity: 0.5; } 100% { transform: translate(-50%,-50%) scale(2.8); opacity: 0; } }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes fabPop { to { transform: scale(1); } }
+  @keyframes scaleIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .fade-in-view { opacity: 0; transform: translateY(30px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .fade-in-view.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 1000px) { nav { display: none; } }
+  @media (max-width: 780px) {
+    .hero-inner, .map-inner { grid-template-columns: 1fr; }
+    .status-panel { display: none; }
+    .services-layout { grid-template-columns: 1fr; }
+    .service-tabs { flex-direction: row; flex-wrap: wrap; }
+    .booking-layout { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <div class="logo-icon">🔧</div>
+      <div>
+        <div class="logo-name">МастерАвто</div>
+        <div class="logo-sub">БИЗНЕС-СЕРВИС</div>
+      </div>
+    </a>
+    <nav>
+      <a href="#services">Услуги</a>
+      <a href="#booking">Запись</a>
+      <a href="#services">Цены</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#map-block">Контакты</a>
+    </nav>
+    <div class="header-right">
+      <a href="tel:+375163550000" class="phone-link">📞 +375 163 55-00-00</a>
+      <button class="btn" onclick="openModal()">Онлайн-запись</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-ring r1"></div>
+  <div class="hero-ring r2"></div>
+  <div class="hero-ring r3"></div>
+  <div class="hero-scanlines"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        <span>Принимаем заявки онлайн · 24/7</span>
+      </div>
+      <h1>Автосервис нового<br><span class="grad">поколения</span></h1>
+      <p class="hero-desc">Онлайн-запись, компьютерная диагностика, CRM-система отслеживания ремонта. Ваш автомобиль в безопасных руках профессионалов Барановичей.</p>
+      <div class="hero-btns">
+        <button class="btn btn-lg" onclick="openModal()">Записаться онлайн →</button>
+        <a href="tel:+375163550000" class="btn btn-outline btn-lg">📞 Позвонить</a>
+      </div>
+      <div class="hero-badges">
+        <div class="badge-pill"><span>🛡️</span> Гарантия 12 мес.</div>
+        <div class="badge-pill"><span>🏆</span> ТОП-сервис 2024</div>
+        <div class="badge-pill"><span>👥</span> 8000+ клиентов</div>
+        <div class="badge-pill"><span>💻</span> Компьютерная диагностика</div>
+      </div>
+    </div>
+    <div class="status-panel">
+      <div class="status-label">Статус сервиса · LIVE</div>
+      <div class="status-row"><span class="status-key">Свободных мастеров</span><span class="status-val" style="color:var(--green)">3 из 5</span></div>
+      <div class="status-row"><span class="status-key">Ближайшее время записи</span><span class="status-val" style="color:var(--accent)">Сегодня 15:00</span></div>
+      <div class="status-row"><span class="status-key">Машин в работе</span><span class="status-val" style="color:var(--orange)">7 автомобилей</span></div>
+      <div class="status-row"><span class="status-key">Время ожидания ТО</span><span class="status-val" style="color:var(--grayLight)">≈ 2 часа</span></div>
+      <button class="status-btn" onclick="openModal()">Занять свободный слот →</button>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="fade-in-view section-head">
+      <div class="section-label">Наши услуги и цены</div>
+      <h2>Выберите категорию</h2>
+    </div>
+    <div class="services-layout">
+      <div class="service-tabs" id="tabs">
+        <button class="tab-btn active" onclick="switchTab('engine', this)"><div class="tab-icon">⚙️</div><span>Двигатель</span></button>
+        <button class="tab-btn" onclick="switchTab('suspension', this)"><div class="tab-icon">🚗</div><span>Ходовая</span></button>
+        <button class="tab-btn" onclick="switchTab('body', this)"><div class="tab-icon">🔧</div><span>Кузов</span></button>
+        <button class="tab-btn" onclick="switchTab('electric', this)"><div class="tab-icon">⚡</div><span>Электрика</span></button>
+      </div>
+      <div class="service-panel" id="service-panel">
+        <!-- populated by JS -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="section-inner">
+    <div class="fade-in-view section-head">
+      <div class="section-label">Без очередей</div>
+      <h2>Онлайн-запись</h2>
+      <p style="color:var(--gray);font-size:16px;margin-top:12px;">Выберите удобное время — мастер будет ждать вас</p>
+    </div>
+    <div class="booking-layout">
+      <div class="fade-in-view" style="transition-delay:0.1s">
+        <div class="calendar">
+          <div class="cal-days" id="cal-days"></div>
+          <div class="time-grid">
+            <div class="time-label" id="time-label">Выберите день</div>
+            <div class="times" id="times"></div>
+          </div>
+          <div class="cal-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#1A1E27"></div>Занято</div>
+            <div class="legend-item"><div class="legend-dot" style="background:rgba(21,101,192,0.27)"></div>Свободно</div>
+            <div class="legend-item"><div class="legend-dot" style="background:linear-gradient(135deg,var(--blue),rgba(0,229,255,0.53))"></div>Выбрано</div>
+          </div>
+        </div>
+      </div>
+      <div class="fade-in-view" style="transition-delay:0.2s">
+        <div class="booking-form">
+          <div class="form-title">Ваши данные</div>
+          <div class="selected-slot" id="selected-slot"></div>
+          <div class="form-group"><label>Ваше имя *</label><input type="text" placeholder="Иван Петров" id="b-name"></div>
+          <div class="form-group"><label>Телефон *</label><input type="tel" placeholder="+375 XX XXX-XX-XX" id="b-phone"></div>
+          <button class="booking-submit" onclick="confirmBooking()">Подтвердить запись</button>
+          <div class="booking-success" id="booking-success">✅ Запись подтверждена!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="fade-in-view reviews-head">
+    <div class="section-label">Отзывы</div>
+    <h2>Клиенты о нас</h2>
+  </div>
+  <div class="reviews-track" id="reviews-track"></div>
+</section>
+
+<!-- MAP -->
+<section id="map-block">
+  <div class="map-inner">
+    <div class="fade-in-view">
+      <div class="map-label-text">Контакты</div>
+      <div class="map-h2">Найти нас легко</div>
+      <div class="contact-row"><span class="contact-ico">📍</span><span class="contact-val">ул. Советская, 22А, г. Барановичи</span></div>
+      <div class="contact-row"><span class="contact-ico">📞</span><span class="contact-val">+375 163 55-00-00</span></div>
+      <div class="contact-row"><span class="contact-ico">🕐</span><span class="contact-val">Пн–Пт: 8:00–20:00 · Сб–Вс: 9:00–17:00</span></div>
+      <div class="contact-row"><span class="contact-ico">✉️</span><span class="contact-val">masterauto@brest.by</span></div>
+    </div>
+    <div class="fade-in-view" style="transition-delay:0.2s">
+      <div class="map-visual">
+        <div class="map-grid2"></div>
+        <div class="map-pulse2"></div>
+        <div class="map-pin-wrap">
+          <div class="map-pin-diamond"><span>📍</span></div>
+        </div>
+        <div class="map-caption">МастерАвто · ул. Советская, 22А</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <div class="footer-brand-icon">🔧</div>
+          <span class="footer-brand-name">МастерАвто</span>
+        </div>
+        <p class="footer-desc">Современный автосервис бизнес-класса в Барановичах. Онлайн-запись, диагностика, прозрачные цены.</p>
+      </div>
+      <div class="footer-col"><h4>Услуги</h4><div>Двигатель</div><div>Подвеска</div><div>Кузов</div><div>Электрика</div><div>ТО</div></div>
+      <div class="footer-col"><h4>Компания</h4><div>О нас</div><div>Вакансии</div><div>Партнёры</div><div>Блог</div></div>
+      <div class="footer-col"><h4>Контакты</h4><div>ул. Советская, 22А</div><div>+375 163 55-00-00</div><div>Пн–Пт 8–20</div><div>Сб–Вс 9–17</div></div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2024 МастерАвто. Все права защищены.</span>
+      <div class="footer-dev">Разработка сайта: Иван Александрович Ваницкий | УНП: BE8793005</div>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModalOnOverlay(event)">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-title">Онлайн-запись</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <p class="modal-desc">Перейдите к разделу "Онлайн-запись" или позвоните нам:</p>
+    <a href="tel:+375163550000" class="modal-phone">+375 163 55-00-00</a>
+  </div>
+</div>
+
+<a href="tel:+375163550000" class="fab">📞</a>
+
+<script>
+  // Header scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('header').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // IntersectionObserver
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { rootMargin: '-80px' });
+  document.querySelectorAll('.fade-in-view').forEach(el => observer.observe(el));
+
+  // Services data
+  const SERVICES = {
+    engine: { label: 'Двигатель', items: [
+      {name:'Диагностика двигателя', price:'25 руб.'}, {name:'Замена масла + фильтра', price:'35 руб.'},
+      {name:'Прокладка ГБЦ', price:'80 руб.'}, {name:'Замена цепи ГРМ', price:'120 руб.'}, {name:'Капремонт двигателя', price:'от 300 руб.'}
+    ]},
+    suspension: { label: 'Ходовая', items: [
+      {name:'Диагностика подвески', price:'20 руб.'}, {name:'Замена амортизаторов (пара)', price:'80 руб.'},
+      {name:'Замена шаровой опоры', price:'40 руб.'}, {name:'Замена рычагов подвески', price:'60 руб.'}, {name:'Развал-схождение', price:'30 руб.'}
+    ]},
+    body: { label: 'Кузов', items: [
+      {name:'Оценка кузовного ремонта', price:'Бесплатно'}, {name:'Рихтовка (деталь)', price:'от 50 руб.'},
+      {name:'Покраска (деталь)', price:'от 80 руб.'}, {name:'Полировка кузова', price:'150 руб.'}, {name:'Антикоррозийная обработка', price:'120 руб.'}
+    ]},
+    electric: { label: 'Электрика', items: [
+      {name:'Компьютерная диагностика', price:'30 руб.'}, {name:'Ремонт проводки', price:'от 40 руб.'},
+      {name:'Замена аккумулятора', price:'20 руб.'}, {name:'Установка сигнализации', price:'от 80 руб.'}, {name:'Ремонт генератора', price:'60 руб.'}
+    ]}
+  };
+
+  function renderServices(key) {
+    const s = SERVICES[key];
+    document.getElementById('service-panel').innerHTML = `
+      <div class="panel-header"><div class="panel-title">${s.label} — услуги и цены</div></div>
+      ${s.items.map(i => `<div class="service-item"><div class="service-item-name"><div class="service-dot"></div>${i.name}</div><span class="service-price">${i.price}</span></div>`).join('')}
+      <div class="panel-footer"><button class="btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Записаться на ${s.label.toLowerCase()} →</button></div>
+    `;
+  }
+  renderServices('engine');
+
+  function switchTab(key, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderServices(key);
+  }
+
+  // Booking
+  const DAYS = ['Пн 9 дек', 'Вт 10 дек', 'Ср 11 дек', 'Чт 12 дек', 'Пт 13 дек', 'Сб 14 дек'];
+  const TIMES = ['9:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00'];
+  const BUSY = new Set(['9:00-0','11:00-0','14:00-1','12:00-2','10:00-3','15:00-3','16:00-4']);
+  let selDay = null, selTime = null;
+
+  const calDays = document.getElementById('cal-days');
+  DAYS.forEach((d, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'cal-day';
+    btn.innerHTML = d.split(' ').map(p => `<div>${p}</div>`).join('');
+    btn.onclick = () => { selDay = i; selTime = null; renderCal(); };
+    calDays.appendChild(btn);
+  });
+
+  function renderCal() {
+    document.querySelectorAll('.cal-day').forEach((b, i) => b.classList.toggle('selected', i === selDay));
+    const label = document.getElementById('time-label');
+    const timesEl = document.getElementById('times');
+    label.textContent = selDay !== null ? `Доступное время на ${DAYS[selDay]}:` : 'Выберите день';
+    timesEl.innerHTML = TIMES.map(t => {
+      const key = `${t}-${selDay}`;
+      const busy = BUSY.has(key);
+      const selected = selTime === t && !busy;
+      return `<button class="time-btn${busy?' busy':''}${selected?' selected':''}" onclick="${busy?'':'selectTime(\''+t+'\')'}">${t}</button>`;
+    }).join('');
+    const slot = document.getElementById('selected-slot');
+    if (selDay !== null && selTime) {
+      slot.style.display = 'block';
+      slot.textContent = `✓ ${DAYS[selDay]} · ${selTime}`;
+    } else { slot.style.display = 'none'; }
+  }
+  function selectTime(t) { selTime = t; renderCal(); }
+
+  function confirmBooking() {
+    const name = document.getElementById('b-name').value;
+    const phone = document.getElementById('b-phone').value;
+    if (!name || !phone || selDay === null || !selTime) { alert('Пожалуйста, заполните все поля и выберите время'); return; }
+    document.querySelector('.booking-submit').style.display = 'none';
+    const succ = document.getElementById('booking-success');
+    succ.style.display = 'block';
+    setTimeout(() => { succ.style.display = 'none'; document.querySelector('.booking-submit').style.display = 'block'; }, 3000);
+  }
+
+  // Reviews
+  const REVIEWS = [
+    {name:'Андрей В.',text:'Отличный сервис! Сделали подвеску за 2 часа. Работают чётко, без лишних слов.',stars:5},
+    {name:'Светлана К.',text:'Записалась онлайн — всё было готово к приезду. Заменили масло и прошла диагностику.',stars:5},
+    {name:'Николай Р.',text:'Езжу сюда уже 5 лет. Цены честные, мастера профессиональные. Рекомендую!',stars:5},
+    {name:'Ольга П.',text:'Развал-схождение сделали быстро и качественно. Машина едет ровно, как новая.',stars:4},
+    {name:'Дмитрий Е.',text:'Хорошее место в Барановичах для ТО. Приехал без записи — взяли через 20 минут.',stars:5},
+    {name:'Татьяна Л.',text:'Сделали электрику после другого сервиса. Нашли и устранили проблему за 1 день.',stars:5},
+  ];
+  const track = document.getElementById('reviews-track');
+  [...REVIEWS, ...REVIEWS].forEach(r => {
+    track.innerHTML += `<div class="review-card"><div class="stars">${'★'.repeat(r.stars)}</div><p class="review-text">"${r.text}"</p><div class="review-author">— ${r.name}</div></div>`;
+  });
+
+  // Modal
+  function openModal() { document.getElementById('modal').classList.add('open'); }
+  function closeModal() { document.getElementById('modal').classList.remove('open'); }
+  function closeModalOnOverlay(e) { if (e.target === document.getElementById('modal')) closeModal(); }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
